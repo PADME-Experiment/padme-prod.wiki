@@ -1,6 +1,6 @@
 1) Compile the desired version on PadmeRoot and PadmeReco on a CentOs7 and on a SLC6 node.
 
-2) Create the directory structure for the package. Use version identifier as the top directory name (here test20190910)
+2) Create the directory structure for the package. Use version identifier as the top directory name (here `test20190910`)
 
 ```
 [leonardi@padmeui PadmeReco]$ mkdir test20190910
@@ -8,7 +8,7 @@
 [leonardi@padmeui test20190910]$ mkdir centos7 config slc6
 ```
 
-3) Copy the libPadmeRoot.so library and the PadmeReco binary to the lib and bin directories, respectively
+3) Copy the `libPadmeRoot.so` library and the `PadmeReco` binary to the `lib` and `bin` directories, respectively
 
 ```
 [leonardi@padmeui test20190910]$ cp /home/leonardi/padme-fw/PadmeReco/PadmeReco centos7/bin/
@@ -17,7 +17,7 @@
 
 This must be repeated for both the CentOS7 and the SLC6 version
 
-4) Copy the PadmeReco configuration files to the config directory
+4) Copy the PadmeReco configuration files to the `config` directory
 
 ```
 [leonardi@padmeui test20190910]$ cp /home/leonardi/padme-fw/PadmeReco/config/*.cfg config/
@@ -25,7 +25,7 @@ This must be repeated for both the CentOS7 and the SLC6 version
 [leonardi@padmeui test20190910]$ cp -r /home/leonardi/padme-fw/PadmeReco/config/Calibration config/
 ```
 
-5) Copy the job configuration script from the padme-prod package to the config directory
+5) Copy the job configuration script from the padme-prod package to the `config` directory
 
 ```
 [leonardi@padmeui test20190910]$ cp /home/leonardi/RecoProd/padme-prod/PadmeProd/cfg/padme-configure.sh.template config/padme-configure.sh
@@ -59,7 +59,7 @@ N.B. the template script might need modifications if the version of the gcc and 
 [leonardi@cvmfs-padme ~]$ sudo cvmfs_server transaction
 ```
 
-10) Using the special padme account, recover the tar ball from bastion and install it in /cvmfs/padme.infn.it/PadmeReco
+10) Using the special `padme` account, recover the tar ball from bastion and install it in `/cvmfs/padme.infn.it/PadmeReco`
 
 ```
 [leonardi@cvmfs-padme ~]$ sudo su - padme
