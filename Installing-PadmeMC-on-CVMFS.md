@@ -5,7 +5,8 @@
 ```
 [leonardi@padmeui PadmeReco]$ mkdir test20191014
 [leonardi@padmeui PadmeReco]$ cd test20191014
-[leonardi@padmeui test20191014]$ mkdir centos7 config gdml slc6
+[leonardi@padmeui test20191014]$ mkdir config gdml centos7 slc6
+[leonardi@padmeui test20191014]$ mkdir centos7/bin centos7/lib slc6/bin slc6/lib
 ```
 
 3) Copy all needed libraries and the `PADMEMC` binary to the `lib` and `bin` directories, respectively
