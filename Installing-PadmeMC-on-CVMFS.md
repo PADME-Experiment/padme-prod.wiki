@@ -66,7 +66,7 @@ N.B. the template script might need modifications if the version of the gcc/root
 [padme@cvmfs-padme ~]$ scp leonardi@bastion:test20191014.tar.gz .
 [padme@cvmfs-padme ~]$ cd /cvmfs/padme.infn.it/PadmeMC
 [padme@cvmfs-padme PadmeMC]$ tar -xzvf /home/padme/test20191014.tar.gz
-[padme@cvmfs-padme ~]$ exit
+[padme@cvmfs-padme PadmeMC]$ exit
 ```
 
 11) Finalize the CVMFS transaction
