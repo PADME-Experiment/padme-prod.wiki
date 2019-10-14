@@ -1,4 +1,4 @@
-1) Compile the desired version on PadmeRoot and PadmeReco on a CentOs7 and on a SLC6 node.
+1) Compile the desired version of PadmeRoot and PadmeReco on a CentOs7 and on a SLC6 node.
 
 2) Create the directory structure for the package. Use version identifier as the top directory name (here `test20190910`)
 
@@ -6,6 +6,7 @@
 [leonardi@padmeui PadmeReco]$ mkdir test20190910
 [leonardi@padmeui PadmeReco]$ cd test20190910
 [leonardi@padmeui test20190910]$ mkdir centos7 config slc6
+[leonardi@padmeui test20190910]$ mkdir centos7/bin centos7/lib slc6/bin slc6/lib
 ```
 
 3) Copy the `libPadmeRoot.so` library and the `PadmeReco` binary to the `lib` and `bin` directories, respectively
@@ -66,7 +67,7 @@ N.B. the template script might need modifications if the version of the gcc and 
 [padme@cvmfs-padme ~]$ scp leonardi@bastion:test20190910.tar.gz .
 [padme@cvmfs-padme ~]$ cd /cvmfs/padme.infn.it/PadmeReco
 [padme@cvmfs-padme PadmeReco]$ tar -xzvf /home/padme/test20190910.tar.gz
-[padme@cvmfs-padme ~]$ exit
+[padme@cvmfs-padme PadmeReco]$ exit
 ```
 
 11) Finalize the CVMFS transaction
