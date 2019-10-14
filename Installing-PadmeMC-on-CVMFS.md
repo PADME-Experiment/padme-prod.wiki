@@ -21,28 +21,28 @@ This must be repeated for both the CentOS7 and the SLC6 version
 4) Copy the GDML files with the Vacuum Chamber geometry the `gdml` directory
 
 ```
-[leonardi@padmeui test20190910]$ cp /home/leonardi/padme-fw/PadmeMC/gdml/Chamber*.gdml gdml/
+[leonardi@padmeui test20191014]$ cp /home/leonardi/padme-fw/PadmeMC/gdml/Chamber*.gdml gdml/
 ```
 
 5) Copy the job configuration script from the padme-prod package to the `config` directory
 
 ```
-[leonardi@padmeui test20190910]$ cp /home/leonardi/RecoProd/padme-prod/PadmeProd/cfg/padme-configure.sh.template config/padme-configure.sh
+[leonardi@padmeui test20191014]$ cp /home/leonardi/RecoProd/padme-prod/PadmeProd/cfg/padme-configure.sh.template config/padme-configure.sh
 ```
 
-N.B. the template script might need modifications if the version of the gcc and root packages change
+N.B. the template script might need modifications if the version of the gcc/root/geant4 packages change
 
 6) Prepare the tar ball which will be installed on cvmfs
 
 ```
-[leonardi@padmeui test20190910]$ cd ..
-[leonardi@padmeui PadmeReco]$ tar -czvf test20190910.tar.gz test20190910
+[leonardi@padmeui test20191014]$ cd ..
+[leonardi@padmeui PadmeMC]$ tar -czvf test20191014.tar.gz test20191014
 ```
 
 7) Copy the tar ball to bastion.cnaf.infn.it at CNAF
 
 ```
-[leonardi@padmeui PadmeReco]$ scp test20190910.tar.gz leonardi@bastion.cnaf.infn.it:
+[leonardi@padmeui PadmeReco]$ scp test20191014.tar.gz leonardi@bastion.cnaf.infn.it:
 ```
 
 8) Log on the CVMFS server node via bastion
@@ -62,9 +62,9 @@ N.B. the template script might need modifications if the version of the gcc and 
 
 ```
 [leonardi@cvmfs-padme ~]$ sudo su - padme
-[padme@cvmfs-padme ~]$ scp leonardi@bastion:test20190910.tar.gz .
-[padme@cvmfs-padme ~]$ cd /cvmfs/padme.infn.it/PadmeReco
-[padme@cvmfs-padme PadmeReco]$ tar -xzvf /home/padme/test20190910.tar.gz
+[padme@cvmfs-padme ~]$ scp leonardi@bastion:test20191014.tar.gz .
+[padme@cvmfs-padme ~]$ cd /cvmfs/padme.infn.it/PadmeMC
+[padme@cvmfs-padme PadmeMC]$ tar -xzvf /home/padme/test20191014.tar.gz
 [padme@cvmfs-padme ~]$ exit
 ```
 
@@ -84,5 +84,5 @@ N.B. the template script might need modifications if the version of the gcc and 
 13) After a few minutes check if package is visible on cvmfs
 
 ```
-[leonardi@padmeui PadmeReco]$ ls -l /cvmfs/padme.infn.it/PadmeReco/test20190910
+[leonardi@padmeui PadmeMC]$ ls -l /cvmfs/padme.infn.it/PadmeMC/test20191014
 ```
