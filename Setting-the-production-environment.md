@@ -65,7 +65,7 @@ The syntax to use this script is:
 ```
 PadmeRecoProd -r <run_name> [-y <year>] [-j <files_per_job>] [-v <version>] [-n <prod_name>] [-s <submission_site>] [-C <CE_node> [-P <CE_port>] -Q <CE_queue>] [-d <storage_site>] [-p <proxy>] [-D <description>] [-V] [-h]
   -r <run_name>         name of the run to process
-  -y <year>                     year of run. N.B. used only if run name is not self-documenting
+  -y <year>             year of run. N.B. used only if run name is not self-documenting
   -v <version>          version of PadmeReco to use for production. Must be installed on CVMFS. Default: develop
   -n <prod_name>        name for the production. Default: <run_name>_<version>
   -j <files_per_job>    number of rawdata files to be reconstructed by each job. Default: 100
