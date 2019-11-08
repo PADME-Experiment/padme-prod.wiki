@@ -28,7 +28,7 @@ This must be repeated for both the CentOS7 and the SLC6 version
 5) Copy the job configuration script from the padme-prod package to the `config` directory
 
 ```
-[leonardi@padmeui test20191014]$ cp /home/leonardi/RecoProd/padme-prod/PadmeProd/cfg/padme-configure.sh.template config/padme-configure.sh
+[leonardi@padmeui test20191014]$ cp /home/leonardi/prod/padme-prod/PadmeProd/cfg/padme-configure.sh.template config/padme-configure.sh
 ```
 
 N.B. the template script might need modifications if the version of the gcc/root/geant4 packages change
