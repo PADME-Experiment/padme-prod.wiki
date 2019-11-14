@@ -59,7 +59,7 @@ N.B. the template script might need modifications if the version of the gcc/root
 [leonardi@cvmfs-padme ~]$ sudo cvmfs_server transaction
 ```
 
-10) Using the special `padme` account, recover the tar ball from bastion and install it in `/cvmfs/padme.infn.it/PadmeReco`
+10) Using the special `padme` account, recover the tar ball from bastion and install it in `/cvmfs/padme.infn.it/PadmeMC`
 
 ```
 [leonardi@cvmfs-padme ~]$ sudo su - padme
