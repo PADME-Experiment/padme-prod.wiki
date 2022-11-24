@@ -21,10 +21,10 @@ This must be repeated for both the CentOS7 and the SLC6 version
 4) Copy the PadmeReco configuration files to the `config` directory
 
 ```
-[leonardi@padmeui test20190910]$ cp /home/leonardi/padme-fw/PadmeReco/config/*.cfg config/
-[leonardi@padmeui test20190910]$ cp -r /home/leonardi/padme-fw/PadmeReco/config/BDPed config/
-[leonardi@padmeui test20190910]$ cp -r /home/leonardi/padme-fw/PadmeReco/config/Calibration config/
+[leonardi@padmeui test20190910]$ cp -aR /home/leonardi/padme-fw/PadmeReco/config.template/* config/
 ```
+
+You may want to edit the default configuration files to suit your needs.
 
 5) Copy the job configuration script from the padme-prod package to the `config` directory
 
