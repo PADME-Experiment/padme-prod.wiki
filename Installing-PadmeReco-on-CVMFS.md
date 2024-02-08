@@ -29,7 +29,7 @@ You may want to edit the default configuration files to suit your needs.
 5) Copy the job configuration script from the padme-prod package to the `config` directory
 
 ```
-[leonardi@padmeui test20190910]$ cp /home/leonardi/RecoProd/padme-prod/PadmeProd/cfg/padme-configure.sh.template config/padme-configure.sh
+[leonardi@padmeui test20190910]$ cp /home/leonardi/RecoProd/padme-prod/cfg/padme-configure.sh.template config/padme-configure.sh
 ```
 
 N.B. the template script might need modifications if the version of the gcc and root packages change
