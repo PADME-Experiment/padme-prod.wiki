@@ -19,10 +19,10 @@
 
 This must be repeated for both the CentOS7 and the SLC6 version
 
-4) Copy the GDML files with the Vacuum Chamber geometry the `gdml` directory
+4) Copy the GDML files with the Vacuum Chamber geometry to the `gdml` directory
 
 ```
-[leonardi@padmeui test20191014]$ cp /home/leonardi/padme-fw/PadmeMC/gdml/Chamber*.gdml gdml/
+[leonardi@padmeui test20191014]$ cp -r /home/leonardi/padme-fw/PadmeMC/gdml/* gdml/
 ```
 
 5) Copy the job configuration script from the padme-prod package to the `config` directory
@@ -31,7 +31,7 @@ This must be repeated for both the CentOS7 and the SLC6 version
 [leonardi@padmeui test20191014]$ cp /home/leonardi/prod/padme-prod/PadmeProd/cfg/padme-configure.sh.template config/padme-configure.sh
 ```
 
-N.B. the template script might need modifications if the version of the gcc/root/geant4 packages change
+N.B. the template script might need modifications if the version of the gcc/root/geant4 packages changes
 
 6) Prepare the tar ball which will be installed on cvmfs
 
