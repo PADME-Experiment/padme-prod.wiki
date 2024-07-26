@@ -28,10 +28,12 @@ This must be repeated for both the CentOS7 and the SLC6 version
 5) Copy the job configuration script from the padme-prod package to the `config` directory
 
 ```
-[leonardi@padmeui test20191014]$ cp /home/leonardi/prod/padme-prod/PadmeProd/cfg/padme-configure.sh.template config/padme-configure.sh
+[leonardi@padmeui test20191014]$ cp /home/leonardi/prod/padme-prod/cfg/padme-configure.sh.template config/padme-configure.sh
 ```
 
 N.B. the template script might need modifications if the version of the gcc/root/geant4 packages changes
+
+Also, if your MonteCarlo needs any kinematics files, include them in the `config` directory
 
 6) Prepare the tar ball which will be installed on cvmfs
 
