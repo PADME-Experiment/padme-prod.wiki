@@ -53,20 +53,19 @@ The PadmeMCProd script handles productions of simulated events using the PadmeMC
 The syntax to use this script is:
 
 ```
-PadmeMCProd -n <prod_name> -j <number_of_jobs> [-v <padmemc_version>] [-c <config_file>] [-s <submission_site>] [-C <CE_node> [-P <CE_port>] -Q <CE_queue>] [-d <storage_site>] [-D <description>] [-U <user>] [-N <events>] [-h]
+PadmeMCProd -n <prod_name> -j <number_of_jobs> -v <version> [-m <macro_file>] [-s <submission_site>] [-C <CE_node> [-P <CE_port]] [-d <storage_site>] [-D <desc_file>] [-U <user>] [-N <events>] [-R <seed_list>] [-V] [-h]
   -n <prod_name>        Name for the production
   -j <number_of_jobs>   Number of production jobs to submit. Must be >0 and <=1000
-  -v <version>          Version of PadmeMC to use for production. Must be installed on CVMFS. Default: develop
-  -c <config_file>      Configuration file to use. Default: cfg/<prod_name>.cfg
-  -s <submission_site>  Site to be used for job submission. Allowed: LNF,SOFIA,CNAF. Default: LNF
+  -v <version>          Version of PadmeMC to use for production. Must be installed on CVMFS.
+  -m <macro_file>       Macro file with G4 cards to use. Default: macro/<prod_name>.mac
+  -s <submission_site>  Site to be used for job submission. Allowed: LNF,CNAF. Default: CNAF
   -C <CE_node>          CE node to be used for job submission. If defined, <submission_site> will not be used
-  -P <CE_port>          CE port. Default: 8443
-  -Q <CE_queue>         CE queue to use for submission. This parameter is mandatory if -C is specified
-  -d <storage_site>     Site where the jobs output will be stored. Allowed: LNF,CNAF. Default: CNAF
-  -p <proxy>            Long lived proxy file to use for this production. If not defined it will be created.
-  -D <description>      Production description (to be stored in the DB). 'TEST' if not given.
+  -P <CE_port>          CE port. Default: 9619
+  -d <storage_site>     Site where the jobs output will be stored. Allowed: CNAF2,LNF,CNAF,LNF2. Default: CNAF2
+  -D <desc_file>        File containing a text describing the production (to be stored in the DB). Default: description/<prod_name>.txt
   -U <user>             Name of user who requested the production (to be stored in the DB). 'Unknown' if not given.
   -N <events>           Total number of events requested by user (to be stored in the DB). 0 if not given.
+  -R <seed_list>        File with list of random seed pairs to use for jobs. Default: generate automatically.
   -V                    Enable debug mode. Can be repeated to increase verbosity
 ```
 
@@ -77,43 +76,21 @@ The PadmeRecoProd script handles the reconstruction of all rawdata from a single
 The syntax to use this script is:
 
 ```
-PadmeRecoProd -r <run_name> [-y <year>] [-j <files_per_job>] [-v <version>] [-n <prod_name>] [-s <submission_site>] [-C <CE_node> [-P <CE_port>] -Q <CE_queue>] [-d <storage_site>] [-p <proxy>] [-D <description>] [-V] [-h]
+PadmeRecoProd -r <run_name> -v <version> [-y <year>] [-c <configuration>] [-j <files_per_job>] [-n <prod_name>] [-s <submission_site>] [-S <source_uri>] [-C <CE_node> [-P <CE_port>]] [-d <storage_site>] [-D <description>] [-M <server:port:name:pwd>] [-V] [-h]
   -r <run_name>         name of the run to process
+  -v <version>          version of PadmeReco to use for production. Must be installed on CVMFS.
   -y <year>             year of run. N.B. used only if run name is not self-documenting
-  -v <version>          version of PadmeReco to use for production. Must be installed on CVMFS. Default: develop
+  -c <configuration>    top PadmeReco configuration file to use. Default: PadmeReconstruction.cfg
+  -j <files_per_job>    number of rawdata files to be reconstructed by each job. Default: 10
   -n <prod_name>        name for the production. Default: <run_name>_<version>
-  -j <files_per_job>    number of rawdata files to be reconstructed by each job. Default: 100
-  -s <submission_site>  site to be used for job submission. Allowed: LNF,SOFIA,CNAF. Default: LNF
-  -S <source_uri>       URI to use to get list of files to process
+  -s <submission_site>  site to be used for job submission. Allowed: LNF,CNAF. Default: LNF
+  -S <source_uri>       URI where rawdata files are stored. Default: root://atlasse.lnf.infn.it//dpm/lnf.infn.it/home/vo.padme.org
   -C <CE_node>          CE node to be used for job submission. If defined, <submission_site> will not be used
-  -P <CE_port>          CE port. Default: 8443
-  -Q <CE_queue>         CE queue to use for submission. This parameter is mandatory if -C is specified
-  -d <storage_site>     site where the jobs output will be stored. Allowed: LNF,CNAF. Default: LNF
-  -p <proxy>            Long lived proxy file to use for this production. If not defined it will be created.
+  -P <CE_port>          CE port. Default: 9619
+  -M <server:port:name:pwd>     MyProxy information. Default: create new MyProxy
+  -d <storage_site>     site where the jobs output will be stored. Allowed: CNAF2,LNF,CNAF,LNF2. Default: LNF
   -D <description>      Production description (to be stored in the DB). 'TEST' if not given.
   -V                    enable debug mode. Can be repeated to increase verbosity
-```
-
-### PadmeRecoSubmit
-
-The PadmeRecoSubmit script is used to start the reconstruction of multiple runs with a single command.
-
-The syntax to use this script is:
-
-```
-PadmeRecoSubmit [-L <run_list_file>] [-r <run>] [-j <files_per_job>] [-v <version>] [-s <submission_site>] [-Q <CE_queue>] [-P <CE_port>] [-S <source_uri>] [-d <storage_site>] [-D <submit_delay>] [-V] [-h]
-  -L <run_list_file>    file with list of runs to process
-  -r <run_name>         name of run to process
-  -v <version>          version of PadmeReco to use for production. Must be installed on CVMFS. Default: develop
-  -j <files_per_job>    number of rawdata files to be reconstructed by each job. Default: 100
-  -s <submission_site>  site to be used for job submission. Allowed: LNF,SOFIA,CNAF. Default: LNF
-  -P <CE_port>          CE port. Default: 8443
-  -Q <CE_queue>         CE queue to use for submission. Default from submission site
-  -S <source_uri>       URI to use to get list of files for production run
-  -d <storage_site>     site where the jobs output will be stored. Allowed: LNF,CNAF. Default: LNF
-  -D <submit_delay>     Delay in sec between run submissions. Default: 60 sec
-  -V                    enable debug mode. Can be repeated to increase verbosity
-  N.B. Multiple -L and -r options can be combined to create a single list of runs. Duplicated runs will be automatically removed.
 ```
 
 ### Additional tools
