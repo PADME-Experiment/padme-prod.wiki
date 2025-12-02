@@ -26,11 +26,25 @@ Choose the production top directory (any name will do) and download there the `p
 [leonardi@padmeui ~]$ mkdir production
 [leonardi@padmeui ~]$ cd production
 [leonardi@padmeui production]$ git clone https://github.com/PADME-Experiment/padme-prod
-[leonardi@padmeui production]$ mkdir prod
-[leonardi@padmeui production]$ ln -s padme-prod/PadmeProd/code/PadmeMCProd.py PadmeMCProd
-[leonardi@padmeui production]$ ln -s padme-prod/PadmeProd/code/PadmeRecoProd.py PadmeRecoProd
-[leonardi@padmeui production]$ ln -s padme-prod/PadmeProd/code/PadmeRecoSubmit.py PadmeRecoSubmit
+[leonardi@padmeui production.test]$ cd padme-prod
+[leonardi@padmeui padme-prod]$ git checkout develop
+[leonardi@padmeui padme-prod]$ cd ..
+[leonardi@padmeui production.test]$ ln -s padme-prod/PadmeProdCondor/code/PadmeMCProd.py PadmeMCProd
+[leonardi@padmeui production.test]$ ln -s padme-prod/PadmeProdCondor/code/PadmeRecoProd.py PadmeRecoProd
+[leonardi@padmeui production.test]$ ln -s padme-prod/PadmeProdCondor/code/PadmeMCRecoProd.py PadmeMCRecoProd
+[leonardi@padmeui production]$ mkdir prod macro description
 ```
+
+Note: if you are planning to update the production code and you want to have the possibility of uploading your modifications to GitHub, you must download
+the software using the ssh protocol. In the previous procedure replace
+```
+[leonardi@padmeui production]$ git clone https://github.com/PADME-Experiment/padme-prod
+```
+with
+```
+[leonardi@padmeui production]$ git clone ssh://git@github.com/PADME-Experiment/padme-prod
+```
+
 
 ### PadmeMCProd
 
