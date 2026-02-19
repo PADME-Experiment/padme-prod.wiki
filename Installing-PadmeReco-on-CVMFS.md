@@ -1,12 +1,12 @@
-1) Compile the desired version of PadmeRoot and PadmeReco on a CentOs7 and on a SLC6 node.
+1) Compile the desired version of PadmeRoot and PadmeReco on a CentOs7 and on a Alma9 node.
 
 2) Create the directory structure for the package. Use version identifier as the top directory name (here `test20190910`)
 
 ```
 [leonardi@padmeui PadmeReco]$ mkdir test20190910
 [leonardi@padmeui PadmeReco]$ cd test20190910
-[leonardi@padmeui test20190910]$ mkdir centos7 config slc6
-[leonardi@padmeui test20190910]$ mkdir centos7/bin centos7/lib slc6/bin slc6/lib
+[leonardi@padmeui test20190910]$ mkdir centos7 config alma9
+[leonardi@padmeui test20190910]$ mkdir centos7/bin centos7/lib alma9/bin alma9/lib
 ```
 
 3) Copy the `libPadmeRoot.so` library and the `PadmeReco` binary to the `lib` and `bin` directories, respectively
@@ -16,7 +16,7 @@
 [leonardi@padmeui test20190910]$ cp /home/leonardi/padme-fw/PadmeRoot/lib/libPadmeRoot.so centos7/lib/
 ```
 
-This must be repeated for both the CentOS7 and the SLC6 version
+This must be repeated for both the CentOS7 and the Alma9 version
 
 4) Copy the PadmeReco configuration files to the `config` directory
 
