@@ -1,23 +1,23 @@
-1) Compile the desired version of PadmeRoot and PadmeMC on a CentOs7 and on a SLC6 node.
+1) Compile the desired version of PadmeRoot and PadmeMC on an AlmaLinux 9 node. N.B. If you also want to install the CentOS 7 version of the code (why?), just replace `alma9` with `centos7` in the following instructions.
 
 2) Create the directory structure for the package. Use version identifier as the top directory name (here `test20191014`)
 
 ```
 [leonardi@padmeui PadmeReco]$ mkdir test20191014
 [leonardi@padmeui PadmeReco]$ cd test20191014
-[leonardi@padmeui test20191014]$ mkdir config gdml centos7 slc6
-[leonardi@padmeui test20191014]$ mkdir centos7/bin centos7/lib slc6/bin slc6/lib
+[leonardi@padmeui test20191014]$ mkdir config gdml alma9
+[leonardi@padmeui test20191014]$ mkdir alma9/bin alma9/lib alma9/include
 ```
 
-3) Copy all needed libraries and the `PADMEMC` binary to the `lib` and `bin` directories, respectively
+3) Copy all needed libraries, includes, and the `PADMEMC` binary to the `lib`, `include`, and `bin` directories, respectively
 
 ```
-[leonardi@padmeui test20191014]$ cp /home/leonardi/padme-fw/PadmeMC/bin/Linux-g++/PADMEMC centos7/bin/
-[leonardi@padmeui test20191014]$ cp /home/leonardi/padme-fw/PadmeMC/tmp/Linux-g++/PADMEMC/lib*.so centos7/lib/
-[leonardi@padmeui test20191014]$ cp /home/leonardi/padme-fw/PadmeRoot/lib/libPadmeRoot.so centos7/lib/
+[leonardi@padmeui test20191014]$ cp /home/leonardi/padme-fw/PadmeMC/bin/Linux-g++/PADMEMC alma9/bin/
+[leonardi@padmeui test20191014]$ cp /home/leonardi/padme-fw/PadmeMC/tmp/Linux-g++/PADMEMC/lib*.so alma9/lib/
+[leonardi@padmeui test20191014]$ cp /home/leonardi/padme-fw/PadmeRoot/lib/libPadmeRoot.so alma9/lib/
+[leonardi@padmeui test20191014]$ cp /home/leonardi/padme-fw/PadmeRoot/lib/PersistencyDict_rdict.pcm alma9/lib/
+[leonardi@padmeui test20191014]$ cp /home/leonardi/padme-fw/PadmeRoot/include/* alma9/include/
 ```
-
-This must be repeated for both the CentOS7 and the SLC6 version
 
 4) Copy the GDML files with the Vacuum Chamber geometry to the `gdml` directory
 
