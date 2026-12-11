@@ -42,10 +42,10 @@ Also, if your MonteCarlo needs any kinematics files, include them in the `config
 [leonardi@padmeui PadmeMC]$ tar -czvf test20191014.tar.gz test20191014
 ```
 
-7) Copy the tar ball to bastion.cnaf.infn.it at CNAF
+7) Copy the tar ball to bastion.cnaf.infn.it at CNAF. We copy the tar ball to the `/tmp` directory as the default size of the bastion home directory is very small.
 
 ```
-[leonardi@padmeui PadmeReco]$ scp test20191014.tar.gz leonardi@bastion.cnaf.infn.it:
+[leonardi@padmeui PadmeReco]$ scp test20191014.tar.gz leonardi@bastion.cnaf.infn.it:/tmp/test20191014.tar.gz
 ```
 
 8) Log on the CVMFS server node via bastion
@@ -65,7 +65,7 @@ Also, if your MonteCarlo needs any kinematics files, include them in the `config
 
 ```
 [leonardi@cvmfs-padme ~]$ sudo su - padme
-[padme@cvmfs-padme ~]$ scp leonardi@bastion:test20191014.tar.gz .
+[padme@cvmfs-padme ~]$ scp leonardi@bastion:/tmp/test20191014.tar.gz .
 [padme@cvmfs-padme ~]$ cd /cvmfs/padme.infn.it/PadmeMC
 [padme@cvmfs-padme PadmeMC]$ tar -xzvf /home/padme/test20191014.tar.gz
 [padme@cvmfs-padme PadmeMC]$ exit
